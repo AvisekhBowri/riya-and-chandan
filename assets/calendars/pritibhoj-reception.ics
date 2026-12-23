@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Riya weds Chandan//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:pritibhoj-reception-20270222@riyachandan
+DTSTAMP:20261223T120000Z
+DTSTART;TZID=Asia/Kolkata:20270222T193000
+SUMMARY:PritiBhoj / Reception — Riya weds Chandan
+LOCATION:Durgapur Ispat Nivas\, Durgapur-713204\, West Bengal\, India
+DESCRIPTION:প্রীতিভোজ · 7:30 PM onwards (IST). Join both families at the table as we celebrate a new bond. Hosted by Bauri & Patradhar families.
+END:VEVENT
+END:VCALENDAR

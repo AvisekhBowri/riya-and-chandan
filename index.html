@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#651D29">
+
+  <title>Riya weds Chandan · 22 February 2027</title>
+  <meta name="description" content="শুভ বিবাহ · Monday, 22 February 2027 · Ispat Nivas, Durgapur">
+
+  <!-- Open Graph / WhatsApp Preview Metadata (update origin URL at deployment) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Riya weds Chandan">
+  <meta property="og:title" content="Riya weds Chandan">
+  <meta property="og:description" content="শুভ বিবাহ · Monday, 22 February 2027 · Ispat Nivas, Durgapur">
+  <meta property="og:url" content="https://avisekhbowri.github.io/riya-and-chandan/">
+  <meta property="og:image" content="https://avisekhbowri.github.io/riya-and-chandan/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Riya weds Chandan">
+  <meta name="twitter:description" content="শুভ বিবাহ · Monday, 22 February 2027 · Ispat Nivas, Durgapur">
+  <meta name="twitter:image" content="https://avisekhbowri.github.io/riya-and-chandan/preview.jpg">
+
+  <!-- Fonts: Maximum 3 families (Cormorant Garamond, Lora, Noto Serif Bengali) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preload critical opening artwork -->
+  <link rel="preload" as="image" href="assets/images/scene01-opening.webp">
+  <link rel="preload" as="image" href="assets/images/namaskar-left.webp">
+  <link rel="preload" as="image" href="assets/images/namaskar-right.webp">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="gate-locked">
+
+  <!-- Independent Looping Original Soundtrack -->
+  <audio id="bgAudio" preload="auto" loop>
+    <source src="assets/audio/background.mp3" type="audio/mpeg">
+    <source src="assets/audio/background.m4a" type="audio/mp4">
+  </audio>
+
+  <!-- Continuous Alpona-Inspired Golden Scroll Thread (SVG Stroke Draw) -->
+  <svg class="golden-thread" viewBox="0 0 360 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldThreadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#C9A25D" stop-opacity="0.15"/>
+        <stop offset="50%" stop-color="#E3C27E" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#C9A25D" stop-opacity="0.18"/>
+      </linearGradient>
+    </defs>
+    <path id="goldenThreadPath" d="M 18 0 C 42 140, 8 260, 26 420 C 44 580, 12 720, 22 900"/>
+  </svg>
+
+  <!-- Floating Minimal Controls (Auto-Play Pause/Play, Music Toggle, Chapters Menu) -->
+  <div id="floatingControls" class="floating-controls" role="toolbar" aria-label="Invitation controls">
+    <button id="autoplayToggleBtn" class="ctrl-btn" type="button" aria-label="Pause journey">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </button>
+    <button id="musicToggleBtn" class="ctrl-btn" type="button" aria-label="Toggle music">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    </button>
+    <button id="navToggleBtn" class="ctrl-btn" type="button" aria-label="Open chapters menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+
+  <!-- Resume Autoplay Pill (shown immediately on manual touch/scroll) -->
+  <button id="resumePill" class="resume-pill" type="button">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5z"/></svg>
+    <span>Resume</span>
+  </button>
+
+  <!-- Chapter Navigation Drawer -->
+  <nav id="navDrawer" class="nav-drawer" aria-label="Wedding chapters">
+    <div class="nav-drawer-inner">
+      <h2>Wedding Journey</h2>
+      <ul class="nav-list">
+        <li><button type="button" data-nav-target="scene02"><span>Welcome</span><span>নমস্কার</span></button></li>
+        <li><button type="button" data-nav-target="scene03"><span>Main Invitation</span><span>শুভ বিবাহ</span></button></li>
+        <li><button type="button" data-nav-target="scene04"><span>Save the Date</span><span>আমাদের শুভদিন</span></button></li>
+        <li><button type="button" data-nav-target="scene05"><span>Shubho Drishti</span><span>মাঙ্গলিক শুভ লগ্ন</span></button></li>
+        <li><button type="button" data-nav-target="event01"><span>Gaye Holud / Haldi</span><span>গায়ে হলুদ</span></button></li>
+        <li><button type="button" data-nav-target="event02"><span>Aiburo Bhaat</span><span>আইবুড়োভাত</span></button></li>
+        <li><button type="button" data-nav-target="event03"><span>Shubho Bibaho</span><span>শুভ বিবাহ</span></button></li>
+        <li><button type="button" data-nav-target="scene15"><span>Grand Reception</span><span>প্রীতিভোজ</span></button></li>
+        <li><button type="button" data-nav-target="scene16"><span>Family Letter</span><span>সাদর নিমন্ত্রণ</span></button></li>
+        <li><button type="button" data-nav-target="scene17"><span>Venue &amp; Directions</span><span>স্থান ও দিকনির্দেশ</span></button></li>
+        <li><button type="button" data-nav-target="scene18"><span>Farewell</span><span>আশীর্বাদ প্রার্থনীয়</span></button></li>
+      </ul>
+      <button id="navCloseBtn" class="nav-close" type="button">Close</button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       SCENE 01 — THE SACRED OPENING (Locked Full-Screen Gate)
+       ====================================================================== -->
+  <section id="openingGate" class="opening-gate" aria-label="Sacred opening invitation">
+    <div class="opening-stage">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/scene01-opening.webp" alt="Traditional Bengali Rajbari entrance illuminated by brass diyas">
+      </div>
+      <!-- Authentic restored Alpona gently mapped onto the Rajbari stone entrance -->
+      <img class="opening-alpona-floor" src="assets/images/alpona-gold.webp" alt="" aria-hidden="true">
+      <div class="scene-layer layer-scrim" style="background: radial-gradient(circle at 50% 34%, rgba(35,10,16,0.58) 0%, rgba(20,6,10,0.18) 54%, rgba(12,4,8,0.45) 100%);"></div>
+      <canvas class="fx-layer" data-fx="opening"></canvas>
+
+      <div class="opening-content">
+        <p class="opening-bn font-bn">শুভ বিবাহ</p>
+        <h1 class="opening-names font-display">
+          Riya
+          <span class="weds">weds</span>
+          Chandan
+        </h1>
+        <p class="opening-date">22 • 02 • 2027</p>
+
+        <button id="tapToOpenBtn" class="cinema-btn opening-btn" type="button">
+          Tap to Open
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split Bengali Namaskar Hands Curtain Reveal (Scene 01 → 02) -->
+  <div id="namaskarCurtain" class="namaskar-curtain" style="display:none;" aria-hidden="true">
+    <div class="namaskar-curtain-stage">
+      <div id="curtainLeft" class="curtain-half curtain-left">
+        <img src="assets/images/namaskar-left.webp" alt="">
+      </div>
+      <div id="curtainRight" class="curtain-half curtain-right">
+        <img src="assets/images/namaskar-right.webp" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CINEMATIC JOURNEY
+       ====================================================================== -->
+  <main class="cinema-shell" id="mainJourney">
+
+    <!-- SCENE 02 — NAMASKAR / WELCOME -->
+    <section id="scene02" class="scene" data-parallax style="background:#f3e0c2;">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/scene02-welcome.webp" alt="Riya and Chandan welcoming guests with folded hands in a sunlit Bengali courtyard">
+      </div>
+      <div class="scene-layer layer-scrim" style="background: linear-gradient(180deg, rgba(255,244,224,0.46) 0%, rgba(255,244,224,0.08) 38%, transparent 55%);"></div>
+      <canvas class="fx-layer" data-fx="petals-morning"></canvas>
+      <div class="scene-seam-bottom" style="background: linear-gradient(180deg, transparent, rgba(246, 212, 174, 0.72));"></div>
+
+      <div class="scene-content text-on-light">
+        <h2 class="welcome-bn font-bn reveal-item">নমস্কার</h2>
+        <div class="orn-rule reveal-item"><span></span></div>
+        <p class="welcome-en reveal-item">Welcome to our wedding</p>
+      </div>
+    </section>
+
+    <!-- SCENE 03 — MAIN INVITATION (GOLDEN HOUR RIVERSIDE BOAT) -->
+    <section id="scene03" class="scene" data-parallax style="background:#f2ccb0;">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/scene03-riverside.webp" alt="Riya and Chandan seated together on a decorated wooden boat on a golden-hour Bengal river" loading="lazy">
+      </div>
+      <div class="scene-layer layer-fg-top">
+        <img src="assets/images/fg-blossom-top.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="scene-layer layer-scrim" style="background: linear-gradient(180deg, rgba(255,236,214,0.48) 0%, rgba(255,228,200,0.18) 46%, transparent 62%);"></div>
+      <canvas class="fx-layer" data-fx="river-golden"></canvas>
+      <div class="scene-seam-top" style="background: linear-gradient(0deg, transparent, rgba(246, 212, 174, 0.72));"></div>
+      <div class="scene-seam-bottom" style="background: linear-gradient(180deg, transparent, rgba(248, 216, 184, 0.78));"></div>
+
+      <div class="scene-content text-on-light">
+        <p class="invocation-bn font-bn reveal-item">শ্রী শ্রী গণেশায় নমঃ</p>
+        <p class="shubho-small-bn font-bn reveal-item">শুভ বিবাহ</p>
+        <p class="invite-lead reveal-item">The wedding of</p>
+        <h2 class="hero-couple reveal-item">
+          Riya
+          <span class="weds">weds</span>
+          Chandan
+        </h2>
+
+        <div class="monogram-wrap reveal-item" aria-hidden="true">
+          <img src="assets/images/alpona-gold.webp" alt="" loading="lazy">
+          <span class="monogram-letters">RC</span>
+        </div>
+
+        <p class="invite-msg-bn font-bn reveal-item">
+          দুই পরিবারের আশীর্বাদে আমাদের নতুন পথচলা।<br>
+          এই আনন্দের দিনে আপনাদের পাশে চাই।
+        </p>
+        <p class="invite-msg-en reveal-item">
+          “As we take our first steps together, we hope to see you beside us.”
+        </p>
+
+        <button class="cinema-btn light-surface reveal-item" type="button" data-scroll-to="scene04" style="margin-top:0.85rem;">
+          Save the date ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 04 — SAVE THE DATE (SUNRISE RIVER GHATS) -->
+    <section id="scene04" class="scene" data-parallax style="background:#f5d5b6;">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/scene04-save-the-date.webp" alt="Peaceful golden sunrise over Bengal river ghats with a wooden boat and lotus blooms" loading="lazy">
+      </div>
+      <div class="scene-layer layer-fg-top">
+        <img src="assets/images/fg-blossom-top.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="scene-layer layer-scrim" style="background: linear-gradient(180deg, rgba(255,240,218,0.45) 0%, rgba(255,232,202,0.12) 48%, transparent 66%);"></div>
+      <canvas class="fx-layer" data-fx="sunrise"></canvas>
+      <div class="scene-seam-top" style="background: linear-gradient(0deg, transparent, rgba(248, 216, 184, 0.78));"></div>
+      <div class="scene-seam-bottom" style="background: linear-gradient(180deg, transparent, rgba(43, 15, 20, 0.92));"></div>
+
+      <div class="scene-content text-on-light">
+        <p class="std-label reveal-item">Save the date</p>
+        <h2 class="std-bn font-bn reveal-item">আমাদের শুভদিন</h2>
+        <p class="std-date reveal-item">Monday, 22 February 2027</p>
+        <p class="std-date-bn font-bn reveal-item">বাংলা তারিখ · ৯ই ফাল্গুন</p>
+        <p class="std-venue reveal-item">
+          Durgapur Ispat Nivas,<br>
+          Durgapur-713204, West Bengal
+        </p>
+
+        <div id="countdownMount" class="reveal-item"></div>
+
+        <div class="btn-row reveal-item">
+          <a class="cinema-btn light-surface" href="assets/calendars/shubho-bibaho.ics" download="shubho-bibaho.ics">
+            Add to Calendar
+          </a>
+          <button class="cinema-btn light-surface" type="button" data-scroll-to="scene05">
+            শুভ লগ্ন ↓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 05 — SHUBHO DRISHTI (SIGNATURE BRIDE-ONLY BETEL LEAF REVEAL) -->
+    <section id="scene05" class="scene" data-parallax aria-label="Shubho Drishti interactive betel leaf reveal">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/scene05-shubho-drishti.webp" alt="Riya and Chandan during Shubho Drishti under a glowing Bengali wedding mandap" loading="lazy">
+        <!-- Locked 1:1 inside .layer-bg so the betel leaf stays pinned EXACTLY over Riya's
+             face across every viewport size and parallax scroll offset. Chandan stays 100% uncovered! -->
+        <div id="betelLeafWrap" class="betel-leaf-wrap" role="button" tabindex="0" aria-label="Tap decorated betel leaf to reveal the bride's face">
+          <img src="assets/images/betel-leaf.png" alt="Decorated Bengali betel leaf with Topor, Mukut and red floral motifs">
+        </div>
+      </div>
+      <div id="shubhoGlow" class="shubho-glow"></div>
+      <div class="scene-layer layer-scrim" style="background: linear-gradient(180deg, rgba(36,10,16,0.72) 0%, rgba(36,10,16,0.28) 32%, transparent 50%, rgba(28,8,12,0.52) 100%);"></div>
+
+      <canvas class="fx-layer" data-fx="shubho-drishti"></canvas>
+      <div class="scene-seam-top" style="background: linear-gradient(0deg, transparent, rgba(43, 15, 20, 0.92));"></div>
+      <div class="scene-seam-bottom" style="background: linear-gradient(180deg, transparent, rgba(43, 15, 20, 0.95));"></div>
+
+      <div class="scene-content text-on-dark">
+        <p class="shubho-eyebrow">The auspicious hour</p>
+        <h2 class="shubho-title-bn font-bn">মাঙ্গলিক শুভ লগ্ন</h2>
+
+        <div id="shubhoPrompt" class="shubho-prompt">
+          <button id="shubhoTapBtn" class="cinema-btn" type="button">
+            Tap to reveal
+          </button>
+        </div>
+
+        <div id="shubhoRevealedText" class="shubho-revealed-text" aria-live="polite">
+          <p class="rev-date">Monday, 22 February 2027</p>
+          <p class="rev-bn-date font-bn">বাংলা তারিখ · ৯ই ফাল্গুন</p>
+          <p class="rev-blessing font-bn">ভালোবাসা ও আশীর্বাদে ভরে উঠুক নবদম্পতির জীবন।</p>
+        </div>
+
+        <div class="shubho-bottom-controls">
+          <button id="shubhoReplayBtn" class="cinema-btn-link" type="button">Replay animation</button>
+          <button id="shubhoSkipBtn" class="cinema-btn-link" type="button">Reveal without animation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FESTIVITIES HEADER TRANSITION -->
+    <div class="festivities-divider" id="festivities">
+      <p class="divider-en">Wedding Festivities</p>
+      <p class="divider-bn font-bn">অনুষ্ঠানসূচি</p>
+    </div>
+
+    <!-- EVENT 01 — GAYE HOLUD / HALDI -->
+    <section id="event01" class="scene event-scene" data-parallax style="background:#f5cf70;">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/event01-haldi.webp" alt="Gaye Holud celebration in a sunlit marigold-decorated Bengali courtyard" loading="lazy">
+      </div>
+      <div class="scene-layer layer-fg-top">
+        <img src="assets/images/fg-marigold-top.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="scene-layer layer-scrim" style="background: linear-gradient(180deg, rgba(255,242,202,0.58) 0%, rgba(255,235,178,0.18) 44%, transparent 62%);"></div>
+      <canvas class="fx-layer" data-fx="haldi"></canvas>
+      <div class="scene-seam-top" style="background: linear-gradient(0deg, transparent, rgba(216, 155, 56, 0.72));"></div>
+      <div class="scene-seam-bottom" style="background: linear-gradient(180deg, transparent, rgba(184, 92, 56, 0.52));"></div>
+
+      <div class="scene-content text-on-light">
+        <p class="event-num reveal-item">Event 01</p>
+        <h2 class="event-title-en reveal-item">Gaye Holud / Haldi</h2>
+        <p class="event-title-bn font-bn reveal-item">গায়ে হলুদ</p>
+        <p class="event-date reveal-item">Sunday, 21 February 2027</p>
+        <p class="event-date-bn font-bn reveal-item">বাংলা তারিখ · ৮ই ফাল্গুন</p>
+        <p class="event-tagline-bn font-bn reveal-item">হলুদের রঙে আর হাসির ছোঁয়ায় রাঙুক এই দিন।</p>
+        <p class="event-tagline-en reveal-item">A touch of turmeric, a shower of petals and the laughter of loved ones.</p>
+
+        <button class="cinema-btn-link details-toggle reveal-item" type="button" data-toggle-panel="details-event01" aria-expanded="false" data-label-open="View details" data-label-close="Hide details">
+          View details
+        </button>
+
+        <div id="details-event01" class="event-details-panel">
+          <div class="event-details-inner">
+            <p><strong>Venue:</strong><br>17/15 Gurunanak Road,<br>A-Zone, Durgapur-713204,<br>West Bengal, India</p>
+            <div class="btn-row" style="margin-top:0.65rem;">
+              <a class="cinema-btn light-surface" href="assets/calendars/gaye-holud.ics" download="gaye-holud.ics">Add to Calendar</a>
+              <a class="cinema-btn-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Gaye+Holud+%2F+Haldi+%E2%80%94+Riya+weds+Chandan&dates=20270221/20270222&location=17%2F15+Gurunanak+Road%2C+A-Zone%2C+Durgapur-713204%2C+West+Bengal%2C+India&details=%E0%A6%97%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87+%E0%A6%B9%E0%A6%B2%E0%A7%81%E0%A6%A6&ctz=Asia/Kolkata" target="_blank" rel="noopener">Google Calendar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENT 02 — AIBURO BHAAT -->
+    <section id="event02" class="scene event-scene" data-parallax style="background:#ebd2b4;">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/event02-aiburo-bhaat.webp" alt="Intimate traditional Bengali Aiburo Bhaat feast in a terracotta Rajbari courtyard" loading="lazy">
+      </div>
+      <div class="scene-layer layer-fg-top">
+        <img src="assets/images/fg-jasmine-top.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="scene-layer layer-scrim" style="background: linear-gradient(180deg, rgba(255,244,224,0.52) 0%, rgba(255,238,212,0.16) 44%, transparent 60%);"></div>
+      <canvas class="fx-layer" data-fx="steam"></canvas>
+      <div class="scene-seam-top" style="background: linear-gradient(0deg, transparent, rgba(184, 92, 56, 0.42));"></div>
+      <div class="scene-seam-bottom" style="background: linear-gradient(180deg, transparent, rgba(78, 18, 22, 0.72));"></div>
+
+      <div class="scene-content text-on-light">
+        <p class="event-num reveal-item">Event 02</p>
+        <h2 class="event-title-en reveal-item">Aiburo Bhaat</h2>
+        <p class="event-title-bn font-bn reveal-item">আইবুড়োভাত</p>
+        <p class="event-date reveal-item">Sunday, 21 February 2027</p>
+        <p class="event-date-bn font-bn reveal-item">বাংলা তারিখ · ৮ই ফাল্গুন</p>
+        <p class="event-tagline-bn font-bn reveal-item">ভাতের থালায় মাখামাখি বাড়ির সবার ভালোবাসা।</p>
+        <p class="event-tagline-en reveal-item">A family feast before the wedding, with memories in every favourite dish.</p>
+
+        <button class="cinema-btn-link details-toggle reveal-item" type="button" data-toggle-panel="details-event02" aria-expanded="false" data-label-open="View details" data-label-close="Hide details">
+          View details
+        </button>
+
+        <div id="details-event02" class="event-details-panel">
+          <div class="event-details-inner">
+            <p><strong>Venue:</strong><br>17/15 Gurunanak Road,<br>A-Zone, Durgapur-713204,<br>West Bengal, India</p>
+            <div class="btn-row" style="margin-top:0.65rem;">
+              <a class="cinema-btn light-surface" href="assets/calendars/aiburo-bhaat.ics" download="aiburo-bhaat.ics">Add to Calendar</a>
+              <a class="cinema-btn-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aiburo+Bhaat+%E2%80%94+Riya+weds+Chandan&dates=20270221/20270222&location=17%2F15+Gurunanak+Road%2C+A-Zone%2C+Durgapur-713204%2C+West+Bengal%2C+India&details=%E0%A6%86%E0%A6%87%E0%A6%AC%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A7%8B%E0%A6%AD%E0%A6%BE%E0%A6%A4&ctz=Asia/Kolkata" target="_blank" rel="noopener">Google Calendar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENT 03 — SHUBHO BIBAHO -->
+    <section id="event03" class="scene event-scene" data-parallax style="background:#3a0e14;">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/event03-shubho-bibaho.webp" alt="Bengali wedding Sindoor Daan ceremony under a red hibiscus and jasmine floral mandap" loading="lazy">
+      </div>
+      <!-- Rich atmospheric darkening at the top canopy so typography floats cleanly without touching faces -->
+      <div class="scene-layer layer-scrim" style="background: linear-gradient(180deg, rgba(42,8,12,0.84) 0%, rgba(58,12,18,0.58) 26%, transparent 48%);"></div>
+      <canvas class="fx-layer" data-fx="fire"></canvas>
+      <div class="scene-seam-top" style="background: linear-gradient(0deg, transparent, rgba(78, 18, 22, 0.72));"></div>
+      <div class="scene-seam-bottom" style="background: linear-gradient(180deg, transparent, rgba(13, 29, 56, 0.88));"></div>
+
+      <div class="scene-content text-on-dark" style="padding-top: clamp(2rem, 5.5vh, 3.2rem);">
+        <p class="event-num reveal-item">Event 03</p>
+        <h2 class="event-title-en reveal-item">Shubho Bibaho</h2>
+        <p class="event-title-bn font-bn reveal-item" style="color:var(--gold-bright);">শুভ বিবাহ</p>
+        <p class="event-date reveal-item">Monday, 22 February 2027</p>
+        <p class="event-date-bn font-bn reveal-item">বাংলা তারিখ · ৯ই ফাল্গুন</p>
+        <p class="event-tagline-bn font-bn reveal-item">শঙ্খধ্বনি আর উলুধ্বনির মাঝে দুই হৃদয়ের মিলন।</p>
+        <p class="event-tagline-en reveal-item">Two lives meet beneath the wedding canopy, surrounded by blessings.</p>
+
+        <button class="cinema-btn-link details-toggle reveal-item" type="button" data-toggle-panel="details-event03" aria-expanded="false" data-label-open="View details &amp; traditions" data-label-close="Hide details">
+          View details &amp; traditions
+        </button>
+
+        <div id="details-event03" class="event-details-panel">
+          <div class="event-details-inner">
+            <p><strong>Venue:</strong><br>Durgapur Ispat Nivas,<br>Durgapur-713204,<br>West Bengal, India</p>
+            <div class="btn-row" style="margin-top:0.55rem;">
+              <a class="cinema-btn" href="assets/calendars/shubho-bibaho.ics" download="shubho-bibaho.ics">Add to Calendar</a>
+              <a class="cinema-btn-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Shubho+Bibaho+%E2%80%94+Riya+weds+Chandan&dates=20270222/20270223&location=Durgapur+Ispat+Nivas%2C+Durgapur-713204%2C+West+Bengal%2C+India&details=%E0%A6%B6%E0%A7%81%E0%A6%AD+%E0%A6%AC%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B9&ctz=Asia/Kolkata" target="_blank" rel="noopener">Google Calendar</a>
+            </div>
+            <p style="margin-top:0.75rem; font-weight:600; color:var(--gold-bright);">About Bengali Wedding Traditions</p>
+            <dl class="traditions-list">
+              <dt>Saat Paak</dt><dd>The bride circles the groom seven times.</dd>
+              <dt>Shubho Drishti</dt><dd>The couple exchange a first ceremonial glance.</dd>
+              <dt>Mala Bodol</dt><dd>They exchange garlands.</dd>
+              <dt>Sampradan</dt><dd>The families bless the union as the couple’s hands are joined.</dd>
+              <dt>Sindoor Daan</dt><dd>The groom applies vermilion to the bride’s hair parting.</dd>
+            </dl>
+            <p style="margin-top:0.5rem; font-style:italic; font-size:0.74rem; opacity:0.85;">Customs vary by family.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENT 04 & SCENE 15 — PRITIBHOJ / GRAND RECEPTION (MIDNIGHT BLUE + 28 LANTERNS) -->
+    <section id="event04" class="scene event-scene scene-auto" style="min-height:auto; padding:3.4rem 1.4rem 2.2rem; background:linear-gradient(180deg, #0d1d38 0%, #091529 100%);">
+      <div class="scene-content text-on-dark" style="padding:0;">
+        <p class="event-num">Event 04</p>
+        <h2 class="event-title-en">PritiBhoj / Reception</h2>
+        <p class="event-title-bn font-bn" style="color:var(--gold-bright);">প্রীতিভোজ</p>
+        <p class="event-date">Monday, 22 February 2027</p>
+        <p class="event-date-bn font-bn">বাংলা তারিখ · ৯ই ফাল্গুন</p>
+        <p class="event-time">7:30 PM onwards</p>
+        <p style="font-size:0.72rem; letter-spacing:0.12em; opacity:0.8;">Time zone: IST</p>
+        <p class="event-tagline-bn font-bn">একসঙ্গে পাত পেড়ে নতুন আত্মীয়তার আনন্দ ভাগ করে নিই।</p>
+        <p class="event-tagline-en">Join both families at the table as we celebrate a new bond.</p>
+        <button class="cinema-btn-link details-toggle" type="button" data-toggle-panel="details-event04" aria-expanded="false" data-label-open="View details" data-label-close="Hide details">
+          View details
+        </button>
+        <div id="details-event04" class="event-details-panel">
+          <div class="event-details-inner">
+            <p><strong>Venue:</strong><br>Durgapur Ispat Nivas,<br>Durgapur-713204,<br>West Bengal, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scene15" class="scene" data-parallax style="background:#0d1d38;">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/scene15-reception.webp" alt="Riya and Chandan holding hands inside an illuminated Bengali Rajbari courtyard at night" loading="lazy">
+      </div>
+      <div class="scene-layer layer-scrim" style="background: linear-gradient(180deg, rgba(10,22,46,0.58) 0%, rgba(10,22,46,0.12) 44%, rgba(8,16,32,0.38) 100%);"></div>
+      <canvas class="fx-layer" data-fx="lanterns-night"></canvas>
+      <div class="scene-seam-top" style="background: linear-gradient(0deg, transparent, rgba(9, 21, 41, 0.92));"></div>
+      <div class="scene-seam-bottom" style="background: linear-gradient(180deg, transparent, rgba(244, 232, 208, 0.25));"></div>
+
+      <div class="scene-content text-on-dark">
+        <p class="reception-sub reveal-item">PritiBhoj / Reception</p>
+        <h2 class="reception-heading reveal-item">Grand Reception</h2>
+        <p class="reception-bn font-bn reveal-item">প্রীতিভোজ</p>
+        <p class="event-date reveal-item" style="margin-top:0.35rem;">Monday, 22 February 2027 · 7:30 PM onwards</p>
+        <p class="event-date-bn font-bn reveal-item">বাংলা তারিখ · ৯ই ফাল্গুন</p>
+        <p class="event-tagline-en reveal-item">Please join us for a meal and bless the newlyweds.</p>
+
+        <div class="reception-footer-controls">
+          <p class="reception-hosted">Hosted By: Bauri &amp; Patradhar families</p>
+          <div class="btn-row">
+            <a class="cinema-btn" href="assets/calendars/pritibhoj-reception.ics" download="pritibhoj-reception.ics">
+              Add Reception to Calendar
+            </a>
+            <a class="cinema-btn-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=PritiBhoj+%2F+Reception+%E2%80%94+Riya+weds+Chandan&dates=20270222T140000Z/20270222T140000Z&location=Durgapur+Ispat+Nivas%2C+Durgapur-713204%2C+West+Bengal%2C+India&details=%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AD%E0%A7%8B%E0%A6%9C+%C2%B7+7%3A30+PM+onwards+(IST)&ctz=Asia/Kolkata" target="_blank" rel="noopener">Google Calendar</a>
+            <button id="receptionReplayBtn" class="cinema-btn-link" type="button">Replay Animation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 16 — FORMAL FAMILY INVITATION LETTER (HANDMADE PARCHMENT) -->
+    <section id="scene16" class="scene scene-auto" aria-label="Formal family invitation letter">
+      <div class="scene-layer layer-bg" style="inset:0; width:100%; height:100%;">
+        <img src="assets/images/scene16-letter-bg.webp" alt="Handmade textured cream parchment stationery" loading="lazy">
+      </div>
+
+      <article class="letter-inner">
+        <p class="letter-eyebrow">A letter from our families</p>
+        <h2 class="letter-title-bn font-bn">সাদর নিমন্ত্রণ</h2>
+        <div class="orn-rule" style="color:var(--gold);"><span></span></div>
+
+        <p class="letter-salute-bn font-bn">সবিনয় নিবেদন,</p>
+        <p class="letter-body-bn font-bn">
+          গুরুজনের আশীর্বাদে আমাদের প্রিয় কন্যা ও পুত্রের<br>
+          শুভ পরিণয় উপলক্ষে আয়োজিত মাঙ্গলিক অনুষ্ঠানে<br>
+          আপনাকে ও আপনার পরিবারকে জানাই সাদর আমন্ত্রণ।
+        </p>
+
+        <div class="letter-couple-block">
+          <p class="letter-person-bn font-bn">রিয়া বাউরি</p>
+          <p class="letter-parents-bn font-bn">পিতা সামন্ত বাউরি · মাতা চন্দনা বাউরি</p>
+          <p class="letter-person-en">Riya Bauri</p>
+          <p class="letter-parents-en">Daughter of Samanta Bauri &amp; Chandana Bauri</p>
+
+          <p class="letter-weds">weds</p>
+
+          <p class="letter-person-bn font-bn">চন্দন পাত্রধর</p>
+          <p class="letter-parents-bn font-bn">পিতা গণেশ পাত্রধর · মাতা লতিকা পাত্রধর</p>
+          <p class="letter-person-en">Chandan Patradhar</p>
+          <p class="letter-parents-en">Son of Ganesh Patradhar &amp; Latika Patradhar</p>
+        </div>
+
+        <p class="letter-body-bn font-bn">
+          আপনাদের সস্নেহ আশীর্বাদ নবদম্পতির পথচলার<br>
+          পাথেয় হোক। আপনাদের সপরিবার শুভাগমন<br>
+          একান্ত কাম্য।
+        </p>
+
+        <p class="letter-body-en">
+          With the blessings of our elders, we invite you and your family to celebrate the wedding of our children. Please join us at Ispat Nivas on 22 February 2027 and bless them as they begin their life together.
+        </p>
+
+        <p class="letter-sign">
+          With love,<br>
+          the Bauri &amp; Patradhar families
+          <strong>Riya weds Chandan</strong>
+        </p>
+
+        <img class="letter-alpona-mark" src="assets/images/alpona-gold.webp" alt="" aria-hidden="true" loading="lazy">
+      </article>
+    </section>
+
+    <!-- SCENE 17 — VENUE & DIRECTIONS (PAINTED BENGAL LANDSCAPE) -->
+    <section id="scene17" class="scene scene-auto" style="background:#ebd8ba;" aria-label="Venue and directions">
+      <div class="scene-layer layer-bg" style="inset:0; width:100%; height:100%;">
+        <img src="assets/images/scene17-venue.webp" alt="Golden afternoon painted Bengal river landscape" loading="lazy">
+      </div>
+      <div class="scene-seam-bottom" style="background: linear-gradient(180deg, transparent, rgba(11, 24, 50, 0.9));"></div>
+
+      <div class="venue-header">
+        <h2>Venue &amp; Directions</h2>
+        <p class="font-bn">বিবাহের স্থান ও দিকনির্দেশ</p>
+      </div>
+
+      <div class="venue-stack">
+        <!-- Venue 01 — Pre-Wedding Festivities -->
+        <article class="venue-block">
+          <p class="venue-tag">Venue 01 — Pre-Wedding Festivities</p>
+          <p class="venue-events">Gaye Holud / Haldi · Aiburo Bhaat</p>
+          <p class="venue-date">21 February 2027</p>
+          <p class="venue-addr">
+            17/15 Gurunanak Road,<br>
+            A-Zone,<br>
+            Durgapur-713204,<br>
+            West Bengal, India
+          </p>
+          <div class="map-frame-wrap" data-embed="https://maps.google.com/maps?q=17%2F15%20Gurunanak%20Road%2C%20A-Zone%2C%20Durgapur-713204%2C%20West%20Bengal&t=&z=15&ie=UTF8&iwloc=&output=embed" data-title="Map for 17/15 Gurunanak Road, A-Zone, Durgapur">
+            <div class="map-lazy-placeholder">
+              <span>Interactive Map</span>
+              <button type="button" class="cinema-btn light-surface" data-load-map>Load Map</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="cinema-btn light-surface" href="https://www.google.com/maps/search/?api=1&query=17%2F15%20Gurunanak%20Road%2C%20A-Zone%2C%20Durgapur-713204%2C%20West%20Bengal" target="_blank" rel="noopener">Open Google Maps</a>
+            <a class="cinema-btn-link" href="https://www.google.com/maps/dir/?api=1&destination=17%2F15%20Gurunanak%20Road%2C%20A-Zone%2C%20Durgapur-713204%2C%20West%20Bengal" target="_blank" rel="noopener">Get Directions</a>
+            <button type="button" class="cinema-btn-link" data-copy-address="17/15 Gurunanak Road, A-Zone, Durgapur-713204, West Bengal, India">Copy Address</button>
+          </div>
+        </article>
+
+        <!-- Venue 02 — Wedding & Reception -->
+        <article class="venue-block">
+          <p class="venue-tag">Venue 02 — Wedding &amp; Reception</p>
+          <p class="venue-events">Shubho Bibaho · PritiBhoj / Reception</p>
+          <p class="venue-date">22 February 2027</p>
+          <p class="venue-addr">
+            Durgapur Ispat Nivas,<br>
+            Durgapur-713204,<br>
+            West Bengal, India
+          </p>
+          <div class="map-frame-wrap" data-embed="https://maps.google.com/maps?q=Durgapur%20Ispat%20Nivas%2C%20Durgapur-713204%2C%20West%20Bengal&t=&z=15&ie=UTF8&iwloc=&output=embed" data-title="Map for Durgapur Ispat Nivas, Durgapur">
+            <div class="map-lazy-placeholder">
+              <span>Interactive Map</span>
+              <button type="button" class="cinema-btn light-surface" data-load-map>Load Map</button>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="cinema-btn light-surface" href="https://maps.app.goo.gl/CL5UjubToDAvUKBy8" target="_blank" rel="noopener">Open Google Maps</a>
+            <a class="cinema-btn-link" href="https://www.google.com/maps/dir/?api=1&destination=Durgapur%20Ispat%20Nivas%2C%20Durgapur-713204%2C%20West%20Bengal" target="_blank" rel="noopener">Get Directions</a>
+            <button type="button" class="cinema-btn-link" data-copy-address="Durgapur Ispat Nivas, Durgapur-713204, West Bengal, India">Copy Address</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCENE 18 — FINAL CINEMATIC FAREWELL (MOONLIT BENGAL RIVER) -->
+    <section id="scene18" class="scene" data-parallax style="background:#0a1830;">
+      <div class="scene-layer layer-bg">
+        <img src="assets/images/scene18-farewell.webp" alt="Riya and Chandan holding hands beside a moonlit Bengal river with glowing temples" loading="lazy">
+      </div>
+      <div class="scene-layer layer-scrim" style="background: linear-gradient(180deg, rgba(8,18,38,0.48) 0%, transparent 55%);"></div>
+      <canvas class="fx-layer" data-fx="lanterns-farewell"></canvas>
+      <div class="scene-seam-top" style="background: linear-gradient(0deg, transparent, rgba(11, 24, 50, 0.9));"></div>
+
+      <div class="scene-content text-on-dark">
+        <h2 class="farewell-bn-title font-bn reveal-item">আশীর্বাদ প্রার্থনীয়</h2>
+        <p class="farewell-bn-body font-bn reveal-item">
+          আপনাদের উপস্থিতি আর আশীর্বাদে পূর্ণ&nbsp;হোক<br>
+          আমাদের আনন্দ।
+        </p>
+        <p class="farewell-en-quote reveal-item">“Your presence and blessings will make this day complete.”</p>
+
+        <p class="farewell-couple reveal-item">Riya weds Chandan</p>
+        <p class="farewell-date reveal-item">22 • 02 • 2027</p>
+
+        <div class="farewell-sign reveal-item">
+          <p>With love,<br>the Bauri &amp; Patradhar families</p>
+          <span class="bn">বাউরি ও পাত্রধর পরিবার।<br>নমস্কার। শুভদিনে দেখা হবে।</span>
+        </div>
+
+        <div class="farewell-actions reveal-item">
+          <button id="replayInviteBtn" class="cinema-btn" type="button">Replay Invitation</button>
+          <button id="backToTopBtn" class="cinema-btn-link" type="button">Back to Top</button>
+          <button id="farewellMusicBtn" class="cinema-btn-link" type="button">Pause Music</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config/wedding-data.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

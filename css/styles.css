@@ -1,0 +1,1523 @@
+/* ==========================================================================
+   RIYA WEDS CHANDAN — Cinematic Interactive Bengali Wedding Invitation
+   Design system: Portrait-first 9:16 edge-to-edge living paintings.
+   Zero dashboard boxes. Zero opaque card rectangles over scenes.
+   Max 3 font families: Cormorant Garamond, Lora, Noto Serif Bengali.
+   ========================================================================== */
+
+:root {
+  --maroon: #651d29;
+  --maroon-deep: #3d0f18;
+  --sindoor: #a32124;
+  --gold: #c9a25d;
+  --gold-bright: #e3c27e;
+  --turmeric: #e9aa23;
+  --terracotta: #b85c38;
+  --midnight: #0d1d38;
+  --midnight-deep: #071022;
+  --emerald: #174e36;
+  --ivory: #fff6e5;
+  --parchment-ink: #4a151e;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-bn: "Noto Serif Bengali", "Nirmala UI", serif;
+
+  --stage-max-w: 540px;
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--midnight-deep);
+  color: var(--ivory);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: radial-gradient(circle at 50% 25%, #2b1018 0%, #12080d 55%, #070a14 100%);
+  min-height: 100svh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 1.2s var(--ease-gentle);
+}
+
+/* Prevent scrolling behind locked opening gate */
+body.gate-locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
+/* Desktop ambient theater glow matching active scene mood */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, var(--ambient-tint, rgba(101, 29, 41, 0.55)), rgba(7, 10, 20, 0.96) 65%);
+  transition: background 1.4s var(--ease-gentle);
+}
+
+/* Centralized cinema column — full-bleed 100% on phones, framed theatre on desktop */
+.cinema-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--stage-max-w);
+  margin: 0 auto;
+  overflow-x: clip;
+  background: #14080c;
+  box-shadow: 0 0 90px rgba(0, 0, 0, 0.72);
+}
+
+@media (max-width: 600px) {
+  .cinema-shell {
+    max-width: 100%;
+    box-shadow: none;
+  }
+}
+
+/* Typography helpers — ensure Bengali matras & conjuncts never clip */
+.font-bn {
+  font-family: var(--font-bn);
+  line-height: 1.55;
+  padding-top: 0.08em;
+  padding-bottom: 0.08em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Text legibility treatments (no opaque boxes!) */
+.text-on-dark {
+  color: var(--ivory);
+  text-shadow:
+    0 2px 14px rgba(10, 5, 8, 0.78),
+    0 1px 4px rgba(10, 5, 8, 0.65);
+}
+
+.text-on-light {
+  color: var(--maroon);
+  text-shadow:
+    0 1px 18px rgba(255, 246, 229, 0.9),
+    0 0 6px rgba(255, 246, 229, 0.75);
+}
+
+.text-gold-accent {
+  color: var(--gold-bright);
+  text-shadow: 0 1px 12px rgba(12, 6, 8, 0.85);
+}
+
+/* Continuous Golden Alpona-Inspired Scroll Thread (SVG Stroke Draw) */
+.golden-thread {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100vw, var(--stage-max-w));
+  height: 100svh;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+.golden-thread path {
+  fill: none;
+  stroke: url(#goldThreadGrad);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+/* Floating Unobtrusive Controls (matching reference video top-right style) */
+.floating-controls {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, calc(50% - var(--stage-max-w) / 2 + 10px));
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -10px, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.6s var(--ease-cinema), transform 0.6s var(--ease-cinema);
+}
+
+@media (max-width: 600px) {
+  .floating-controls {
+    right: max(10px, env(safe-area-inset-right));
+  }
+}
+
+.floating-controls.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.ctrl-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 93, 0.55);
+  background: rgba(255, 246, 229, 0.88);
+  color: var(--maroon);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s var(--ease-cinema), background 0.25s, color 0.25s;
+}
+
+.ctrl-btn:hover,
+.ctrl-btn:focus-visible {
+  transform: scale(1.06);
+  background: var(--ivory);
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.ctrl-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ctrl-btn.paused-state {
+  background: rgba(101, 29, 41, 0.9);
+  color: var(--ivory);
+  border-color: var(--gold);
+}
+
+/* Resume Autoplay Pill (appears immediately on manual touch/scroll) */
+.resume-pill {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translate(-50%, 16px);
+  z-index: 290;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 93, 0.65);
+  background: rgba(28, 12, 16, 0.84);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.4s var(--ease-cinema), transform 0.4s var(--ease-cinema);
+}
+
+.resume-pill.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+/* Minimal Navigation Drawer */
+.nav-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(18, 8, 12, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-cinema);
+}
+
+.nav-drawer.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-drawer-inner {
+  width: min(88vw, 380px);
+  text-align: center;
+  padding: 2rem 1.2rem;
+}
+
+.nav-drawer-inner h2 {
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  font-size: 1.7rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.06em;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-list button {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(201, 162, 93, 0.2);
+  padding: 0.65rem 0.4rem;
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.nav-list button span:last-child {
+  font-family: var(--font-bn);
+  color: var(--gold-bright);
+  font-size: 0.92rem;
+}
+
+.nav-list button:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+
+.nav-close {
+  margin-top: 1.4rem;
+  background: none;
+  border: 1px solid rgba(201, 162, 93, 0.55);
+  color: var(--ivory);
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   FULL-BLEED SCENE SYSTEM & 7-LAYER PARALLAX ARCHITECTURE
+   ========================================================================== */
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  isolation: isolate;
+}
+
+/* Non-fixed aspect scenes (Letter, Venue) expand comfortably on smaller viewports */
+.scene.scene-auto {
+  aspect-ratio: auto;
+  min-height: 100svh;
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Oversized base painting so parallax translation NEVER reveals edges */
+.layer-bg {
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  z-index: 1;
+}
+
+.layer-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* Layer 2: Distant atmospheric light/mist drift */
+.layer-mist {
+  z-index: 2;
+  opacity: 0.45;
+  mix-blend-mode: screen;
+}
+
+/* Layer 3/4: Soft depth haze separating sky typography from busy canopy/horizon */
+.layer-scrim {
+  z-index: 3;
+}
+
+/* Layer 5: Real transparent foreground florals / corner bells (1.10x parallax) */
+.layer-fg-top {
+  inset: -4% -4% auto -4%;
+  height: auto;
+  z-index: 5;
+  transform-origin: top center;
+}
+
+.layer-fg-top img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.16));
+}
+
+/* Layer 6: Live Canvas VFX (lanterns, petals, diyas, fireflies, steam, ripples) */
+canvas.fx-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Seamless atmospheric bridge gradients between adjacent scenes */
+.scene-seam-top,
+.scene-seam-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 11vh;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.scene-seam-top {
+  top: 0;
+}
+
+.scene-seam-bottom {
+  bottom: 0;
+}
+
+/* Layer 7: Real HTML Typography naturally integrated into negative space */
+.scene-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: clamp(2.6rem, 8vh, 4.5rem) clamp(1.35rem, 6vw, 2.2rem) clamp(2rem, 6vh, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Restrained Ornamental Rules */
+.orn-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0.55rem auto;
+  width: min(70%, 210px);
+}
+
+.orn-rule::before,
+.orn-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.orn-rule span {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid currentColor;
+  opacity: 0.8;
+}
+
+/* Subtle transparent ghost buttons (zero chunky boxes) */
+.cinema-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.38rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 93, 0.72);
+  background: rgba(24, 10, 14, 0.34);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: transform 0.3s var(--ease-cinema), background 0.3s, border-color 0.3s;
+}
+
+.cinema-btn:hover,
+.cinema-btn:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(101, 29, 41, 0.65);
+  border-color: var(--gold-bright);
+  outline: none;
+}
+
+.cinema-btn.light-surface {
+  background: rgba(255, 246, 229, 0.68);
+  color: var(--maroon);
+  border-color: rgba(101, 29, 41, 0.45);
+}
+
+.cinema-btn.light-surface:hover {
+  background: rgba(101, 29, 41, 0.9);
+  color: var(--ivory);
+}
+
+.cinema-btn-link {
+  background: none;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  padding: 0.18rem 0.1rem;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  opacity: 0.88;
+  transition: opacity 0.25s;
+}
+
+.cinema-btn-link:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   SCENE 01 — SACRED OPENING GATE (Full-screen overlay before unlock)
+   ========================================================================== */
+.opening-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #14080c;
+}
+
+.opening-stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--stage-max-w);
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.opening-stage .layer-bg img {
+  object-position: center 45%;
+}
+
+.opening-alpona-floor {
+  position: absolute;
+  bottom: 5.5%;
+  left: 50%;
+  transform: translateX(-50%) perspective(360px) rotateX(70deg);
+  width: 48%;
+  opacity: 0.16;
+  z-index: 2;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.opening-content {
+  position: relative;
+  z-index: 12;
+  height: 100%;
+  padding: clamp(5rem, 15vh, 8.5rem) 1.5rem clamp(3.2rem, 10vh, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.opening-bn {
+  font-family: var(--font-bn);
+  font-size: clamp(1.4rem, 5.2vw, 1.85rem);
+  color: var(--gold-bright);
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 18px rgba(15, 5, 8, 0.9);
+  margin-bottom: 0.6rem;
+}
+
+.opening-names {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 9vw, 3.25rem);
+  line-height: 1.05;
+  color: var(--ivory);
+  text-shadow: 0 3px 22px rgba(12, 4, 6, 0.9);
+}
+
+.opening-names .weds {
+  display: block;
+  font-style: italic;
+  font-size: 0.44em;
+  color: var(--gold-bright);
+  margin: 0.16em 0;
+  letter-spacing: 0.18em;
+}
+
+.opening-date {
+  margin-top: 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 3.8vw, 1.25rem);
+  letter-spacing: 0.24em;
+  color: var(--ivory);
+  opacity: 0.92;
+  text-shadow: 0 2px 12px rgba(10, 4, 6, 0.85);
+}
+
+.opening-btn {
+  margin-top: auto;
+  padding: 0.78rem 2rem;
+  border-color: var(--gold-bright);
+  background: rgba(61, 15, 24, 0.62);
+  box-shadow: 0 0 28px rgba(201, 162, 93, 0.28);
+  animation: gentlePulse 2.8s var(--ease-gentle) infinite;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { box-shadow: 0 0 22px rgba(201, 162, 93, 0.24); }
+  50% { box-shadow: 0 0 36px rgba(227, 194, 126, 0.5); }
+}
+
+/* Split Namaskar Hands Curtain Overlay (Parts LEFT & RIGHT like reference video!) */
+.namaskar-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.namaskar-curtain-stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--stage-max-w);
+  height: 100svh;
+  overflow: hidden;
+}
+
+.curtain-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.6%;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.curtain-half img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curtain-left {
+  left: 0;
+}
+
+.curtain-left img {
+  object-position: right center;
+}
+
+.curtain-right {
+  right: 0;
+}
+
+.curtain-right img {
+  object-position: left center;
+}
+
+/* ==========================================================================
+   SCENE 02 — WELCOME / NAMASKAR
+   ========================================================================== */
+#scene02 .scene-content {
+  padding-top: clamp(3.4rem, 12vh, 6rem);
+}
+
+.welcome-bn {
+  font-size: clamp(2.15rem, 8.2vw, 3rem);
+  font-weight: 500;
+  color: var(--maroon);
+}
+
+.welcome-en {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 4.4vw, 1.55rem);
+  color: var(--maroon);
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   SCENE 03 — MAIN INVITATION (GOLDEN HOUR RIVERSIDE BOAT)
+   ========================================================================== */
+#scene03 .scene-content {
+  padding-top: clamp(3.9rem, 9.2vh, 5rem);
+}
+
+.invocation-bn {
+  font-size: clamp(0.95rem, 3.4vw, 1.1rem);
+  color: var(--maroon);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.shubho-small-bn {
+  font-size: clamp(1.15rem, 4vw, 1.38rem);
+  color: var(--sindoor);
+  margin-top: 0.2rem;
+}
+
+.invite-lead {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.84rem, 3vw, 0.96rem);
+  color: var(--maroon);
+  opacity: 0.9;
+  margin-top: 0.45rem;
+}
+
+.hero-couple {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 8.8vw, 3.1rem);
+  line-height: 1.02;
+  color: var(--maroon);
+  margin-top: 0.15rem;
+}
+
+.hero-couple .weds {
+  font-style: italic;
+  font-size: 0.42em;
+  display: block;
+  margin: 0.12em 0;
+  color: var(--sindoor);
+  letter-spacing: 0.15em;
+}
+
+.monogram-wrap {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin: 0.45rem auto;
+  display: grid;
+  place-items: center;
+}
+
+.monogram-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.48;
+  animation: slowSpin 38s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.monogram-letters {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--maroon);
+}
+
+.invite-msg-bn {
+  font-size: clamp(0.88rem, 3.2vw, 1.02rem);
+  color: var(--maroon);
+  max-width: 31ch;
+  margin-top: 0.2rem;
+}
+
+.invite-msg-en {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(0.8rem, 2.9vw, 0.92rem);
+  color: var(--maroon);
+  max-width: 34ch;
+  margin-top: 0.4rem;
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   SCENE 04 — SAVE THE DATE & ELEGANT TYPOGRAPHIC COUNTDOWN
+   ========================================================================== */
+#scene04 .scene-content {
+  padding-top: clamp(3rem, 9vh, 5.2rem);
+}
+
+.std-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  opacity: 0.85;
+}
+
+.std-bn {
+  font-size: clamp(1.75rem, 6.2vw, 2.25rem);
+  color: var(--maroon);
+  margin-top: 0.25rem;
+}
+
+.std-date {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 5.5vw, 1.95rem);
+  font-weight: 600;
+  color: var(--maroon);
+  margin-top: 0.35rem;
+}
+
+.std-date-bn {
+  font-size: clamp(0.95rem, 3.4vw, 1.12rem);
+  color: var(--sindoor);
+  margin-top: 0.1rem;
+}
+
+.std-venue {
+  font-size: clamp(0.86rem, 3.1vw, 0.98rem);
+  color: var(--maroon);
+  margin-top: 0.55rem;
+  line-height: 1.5;
+}
+
+/* Open typographic countdown — ZERO dashboard boxes! */
+.countdown-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(0.55rem, 2.8vw, 1.1rem);
+  margin: 1.15rem auto 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid rgba(101, 29, 41, 0.25);
+  border-bottom: 1px solid rgba(101, 29, 41, 0.25);
+  width: min(92%, 340px);
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+}
+
+.cd-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 6vw, 2.15rem);
+  font-weight: 600;
+  color: var(--maroon);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  opacity: 0.8;
+  margin-top: 0.28rem;
+}
+
+.cd-sep {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 1.25rem;
+  opacity: 0.9;
+}
+
+.countdown-status {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--sindoor);
+  margin: 1rem auto;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   SCENE 05 — SHUBHO DRISHTI (SIGNATURE BRIDE-ONLY BETEL LEAF REVEAL)
+   ========================================================================== */
+#scene05 {
+  background: #2b0f14;
+}
+
+#scene05 .layer-bg {
+  transform-origin: 48% 58%;
+}
+
+/* The EXACT transparent decorated betel leaf positioned strictly over Riya's face
+   INSIDE .layer-bg so it tracks her face 1:1 through parallax & all aspect ratios! */
+.betel-leaf-wrap {
+  position: absolute;
+  left: 17.5%;
+  top: 47.4%;
+  width: 34.5%;
+  z-index: 8;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% 94%;
+  filter: drop-shadow(-4px 10px 16px rgba(10, 4, 6, 0.58));
+  will-change: transform, opacity;
+  transition: filter 0.6s var(--ease-gentle);
+}
+
+.betel-leaf-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.betel-leaf-wrap.revealed {
+  pointer-events: none;
+}
+
+/* Warm golden reveal radiance behind the couple */
+.shubho-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 46% 56%, rgba(255, 214, 128, 0.34) 0%, rgba(201, 162, 93, 0.08) 40%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+#scene05 .scene-content {
+  padding-top: clamp(2.6rem, 8vh, 4.5rem);
+  justify-content: flex-start;
+}
+
+.shubho-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.shubho-title-bn {
+  font-size: clamp(1.65rem, 6vw, 2.2rem);
+  color: var(--ivory);
+  margin-top: 0.2rem;
+}
+
+.shubho-prompt {
+  margin-top: 0.75rem;
+}
+
+.shubho-revealed-text {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  margin-top: 0.45rem;
+}
+
+.shubho-revealed-text .rev-date {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 1.75rem);
+  color: var(--gold-bright);
+}
+
+.shubho-revealed-text .rev-bn-date {
+  font-size: clamp(0.95rem, 3.4vw, 1.08rem);
+  color: var(--ivory);
+  margin-top: 0.08rem;
+}
+
+.shubho-revealed-text .rev-blessing {
+  font-size: clamp(0.86rem, 3.1vw, 0.98rem);
+  color: var(--ivory);
+  max-width: 28ch;
+  margin: 0.35rem auto 0;
+  opacity: 0.95;
+}
+
+.shubho-bottom-controls {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.15rem;
+  padding-bottom: 3.4rem;
+}
+
+.shubho-bottom-controls .cinema-btn-link {
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   WEDDING FESTIVITIES (EVENTS 01–04) — INDIVIDUALLY ART-DIRECTED SCENES
+   ========================================================================== */
+.festivities-divider {
+  position: relative;
+  padding: 2.8rem 1.4rem 2.2rem;
+  text-align: center;
+  background: linear-gradient(180deg, #2b0f14 0%, #4d191e 50%, #d89b38 100%);
+  color: var(--ivory);
+}
+
+.festivities-divider .divider-en {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 6.8vw, 2.5rem);
+  letter-spacing: 0.04em;
+}
+
+.festivities-divider .divider-bn {
+  font-family: var(--font-bn);
+  font-size: clamp(1.15rem, 4.2vw, 1.4rem);
+  color: var(--gold-bright);
+  margin-top: 0.15rem;
+}
+
+.event-scene .scene-content {
+  padding-top: clamp(2.5rem, 7.2vh, 4.2rem);
+}
+
+.event-num {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+.event-title-en {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 6.8vw, 2.45rem);
+  line-height: 1.08;
+  margin-top: 0.15rem;
+}
+
+.event-title-bn {
+  font-family: var(--font-bn);
+  font-size: clamp(1.2rem, 4.2vw, 1.48rem);
+  margin-top: 0.1rem;
+}
+
+.event-date {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 3.8vw, 1.25rem);
+  font-weight: 600;
+  margin-top: 0.45rem;
+}
+
+.event-date-bn {
+  font-size: clamp(0.86rem, 3.1vw, 0.98rem);
+}
+
+.event-time {
+  margin-top: 0.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+}
+
+.event-tagline-bn {
+  font-size: clamp(0.86rem, 3.1vw, 0.96rem);
+  max-width: 30ch;
+  margin-top: 0.45rem;
+}
+
+.event-tagline-en {
+  font-style: italic;
+  font-size: clamp(0.79rem, 2.8vw, 0.88rem);
+  max-width: 32ch;
+  margin-top: 0.25rem;
+  opacity: 0.92;
+}
+
+/* Expandable details drawer (no boxed card clutter!) */
+.details-toggle {
+  margin-top: 0.55rem;
+}
+
+.event-details-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s var(--ease-cinema), opacity 0.4s var(--ease-cinema);
+  margin-top: 0.35rem;
+  width: min(92%, 340px);
+}
+
+.event-details-panel.open {
+  max-height: 520px;
+  opacity: 1;
+}
+
+.event-details-inner {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 246, 229, 0.42);
+}
+
+.text-on-dark .event-details-inner {
+  background: rgba(13, 29, 56, 0.56);
+  border-color: rgba(227, 194, 126, 0.45);
+}
+
+.traditions-list {
+  text-align: left;
+  margin-top: 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.traditions-list dt {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--gold-bright);
+  margin-top: 0.38rem;
+}
+
+.traditions-list dd {
+  opacity: 0.94;
+}
+
+/* ==========================================================================
+   SCENE 15 — GRAND RECEPTION (MIDNIGHT BLUE + 28 ANIMATED SKY LANTERNS)
+   ========================================================================== */
+#scene15 .scene-content {
+  padding-top: clamp(4.1rem, 9.6vh, 5.2rem);
+}
+
+.reception-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7.2vw, 2.65rem);
+  color: var(--ivory);
+  line-height: 1.05;
+}
+
+.reception-bn {
+  font-size: clamp(1.3rem, 4.6vw, 1.65rem);
+  color: var(--gold-bright);
+}
+
+.reception-sub {
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 0.88;
+}
+
+.reception-footer-controls {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 3.4rem;
+}
+
+.reception-hosted {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   SCENE 16 — FORMAL FAMILY INVITATION LETTER (HANDMADE PARCHMENT)
+   ========================================================================== */
+#scene16 {
+  background-color: #f6ead4;
+  padding: clamp(3.6rem, 9vh, 5.2rem) clamp(1.6rem, 8vw, 2.6rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter-inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  color: var(--parchment-ink);
+  transform-origin: center top;
+}
+
+.letter-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sindoor);
+}
+
+.letter-title-bn {
+  font-size: clamp(1.7rem, 6vw, 2.15rem);
+  color: var(--maroon);
+  margin-top: 0.2rem;
+}
+
+.letter-salute-bn {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin-top: 0.9rem;
+  color: var(--maroon);
+}
+
+.letter-body-bn {
+  font-size: clamp(0.9rem, 3.2vw, 0.99rem);
+  line-height: 1.72;
+  margin-top: 0.65rem;
+  color: #3f131b;
+}
+
+.letter-couple-block {
+  margin: 1.25rem auto;
+  padding: 0.95rem 0;
+  border-top: 1px solid rgba(180, 134, 65, 0.45);
+  border-bottom: 1px solid rgba(180, 134, 65, 0.45);
+}
+
+.letter-person-bn {
+  font-size: clamp(1.2rem, 4.3vw, 1.4rem);
+  font-weight: 600;
+  color: var(--sindoor);
+}
+
+.letter-parents-bn {
+  font-size: 0.85rem;
+  color: #55212a;
+  margin-top: 0.1rem;
+}
+
+.letter-person-en {
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 4.3vw, 1.42rem);
+  font-weight: 600;
+  color: var(--maroon);
+  margin-top: 0.35rem;
+}
+
+.letter-parents-en {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #5d2b33;
+}
+
+.letter-weds {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--gold);
+  margin: 0.6rem 0;
+  letter-spacing: 0.14em;
+}
+
+.letter-body-en {
+  font-size: clamp(0.84rem, 3vw, 0.93rem);
+  line-height: 1.65;
+  margin-top: 0.95rem;
+  color: #461b23;
+}
+
+.letter-sign {
+  margin-top: 1.25rem;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--maroon);
+}
+
+.letter-sign strong {
+  display: block;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: var(--sindoor);
+  margin-top: 0.35rem;
+}
+
+.letter-alpona-mark {
+  width: 68px;
+  height: 68px;
+  margin: 1.1rem auto 0;
+  opacity: 0.42;
+}
+
+/* ==========================================================================
+   SCENE 17 — VENUE & DIRECTIONS (PAINTED BENGAL LANDSCAPE)
+   ========================================================================== */
+#scene17 {
+  padding: clamp(3.4rem, 8.5vh, 5rem) clamp(1.25rem, 5vw, 1.8rem) clamp(4.5rem, 11vh, 6rem);
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.venue-header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.venue-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 6.8vw, 2.4rem);
+  color: var(--maroon);
+}
+
+.venue-header p {
+  font-family: var(--font-bn);
+  color: var(--sindoor);
+  font-size: 1.05rem;
+  margin-top: 0.15rem;
+}
+
+.venue-stack {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+}
+
+.venue-block {
+  padding: 1.1rem 1rem 1rem;
+  border-top: 1px solid rgba(101, 29, 41, 0.3);
+  border-bottom: 1px solid rgba(101, 29, 41, 0.3);
+  background: rgba(255, 246, 229, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+  color: var(--maroon);
+}
+
+.venue-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sindoor);
+  font-weight: 600;
+}
+
+.venue-events {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.venue-date {
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: 0.1rem;
+  opacity: 0.88;
+}
+
+.venue-addr {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0.55rem 0 0.75rem;
+}
+
+.map-frame-wrap {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: 100%;
+  height: 185px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(101, 29, 41, 0.25);
+  background: rgba(235, 224, 200, 0.75);
+  margin-bottom: 0.75rem;
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.map-lazy-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--maroon);
+  font-size: 0.82rem;
+}
+
+/* Toast notification for Copy Address */
+.toast {
+  position: fixed;
+  bottom: max(68px, calc(env(safe-area-inset-bottom) + 56px));
+  left: 50%;
+  transform: translate(-50%, 16px);
+  z-index: 150;
+  background: var(--maroon);
+  color: var(--ivory);
+  border: 1px solid var(--gold);
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s var(--ease-cinema);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   SCENE 18 — FINAL CINEMATIC FAREWELL (MOONLIT BENGAL RIVER)
+   ========================================================================== */
+#scene18 .scene-content {
+  padding-top: clamp(3rem, 9vh, 5.2rem);
+}
+
+.farewell-bn-title {
+  font-size: clamp(1.5rem, 5.6vw, 2rem);
+  color: var(--gold-bright);
+}
+
+.farewell-bn-body {
+  font-size: clamp(0.9rem, 3.2vw, 1.02rem);
+  max-width: 34ch;
+  margin-top: 0.45rem;
+}
+
+.farewell-en-quote {
+  font-style: italic;
+  font-size: clamp(0.84rem, 3vw, 0.94rem);
+  max-width: 31ch;
+  margin-top: 0.4rem;
+  opacity: 0.92;
+}
+
+.farewell-couple {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 6vw, 2.15rem);
+  color: var(--ivory);
+  margin-top: 0.8rem;
+}
+
+.farewell-date {
+  font-family: var(--font-display);
+  letter-spacing: 0.22em;
+  font-size: 1rem;
+  color: var(--gold-bright);
+  margin-top: 0.15rem;
+}
+
+.farewell-sign {
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  opacity: 0.94;
+}
+
+.farewell-sign .bn {
+  font-family: var(--font-bn);
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--gold-bright);
+}
+
+.farewell-actions {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .opening-btn,
+  .monogram-wrap img {
+    animation: none !important;
+  }
+  .golden-thread {
+    display: none;
+  }
+}

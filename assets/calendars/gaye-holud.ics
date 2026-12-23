@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Riya weds Chandan//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:gaye-holud-20270221@riyachandan
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Gaye Holud / Haldi — Riya weds Chandan
+LOCATION:17/15 Gurunanak Road\, A-Zone\, Durgapur-713204\, West Bengal\, India
+DESCRIPTION:গায়ে হলুদ · A touch of turmeric\, a shower of petals and the laughter of loved ones.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Riya weds Chandan//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:aiburo-bhaat-20270221@riyachandan
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Aiburo Bhaat — Riya weds Chandan
+LOCATION:17/15 Gurunanak Road\, A-Zone\, Durgapur-713204\, West Bengal\, India
+DESCRIPTION:আইবুড়োভাত · A family feast before the wedding\, with memories in every favourite dish.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Riya weds Chandan//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:shubho-bibaho-20270222@riyachandan
+DTSTAMP:20261223T120000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Shubho Bibaho — Riya weds Chandan
+LOCATION:Durgapur Ispat Nivas\, Durgapur-713204\, West Bengal\, India
+DESCRIPTION:শুভ বিবাহ · Two lives meet beneath the wedding canopy\, surrounded by blessings.
+END:VEVENT
+END:VCALENDAR
